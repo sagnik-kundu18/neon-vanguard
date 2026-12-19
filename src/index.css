@@ -1,0 +1,102 @@
+@import "tailwindcss";
+
+@layer base {
+  html,
+  body,
+  #root {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background-color: #04060d;
+    color: #f1f5f9;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+    font-family: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+  }
+}
+
+.font-mono-tab {
+  font-family: "SF Mono", "Cascadia Code", "Fira Code", Consolas, ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.safe-top {
+  padding-top: max(12px, env(safe-area-inset-top));
+}
+
+.safe-bottom {
+  padding-bottom: max(12px, env(safe-area-inset-bottom));
+}
+
+.safe-x {
+  padding-left: max(14px, env(safe-area-inset-left));
+  padding-right: max(14px, env(safe-area-inset-right));
+}
+
+/* Subtle holographic sheen for roguelike perk cards */
+@keyframes holoShimmer {
+  0% { transform: translateX(-120%) skewX(-18deg); }
+  100% { transform: translateX(220%) skewX(-18deg); }
+}
+
+.holo-card {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(155deg, rgba(10, 18, 36, 0.96) 0%, rgba(5, 9, 20, 0.96) 100%);
+  transition: transform 140ms cubic-bezier(0.16, 1, 0.3, 1), border-color 140ms ease, box-shadow 140ms ease;
+}
+
+.holo-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.08), transparent);
+  transform: translateX(-120%) skewX(-18deg);
+  pointer-events: none;
+}
+
+.holo-card:hover::after,
+.holo-card:focus-visible::after {
+  animation: holoShimmer 0.7s ease-out forwards;
+}
+
+.holo-card:hover {
+  transform: translateY(-3px);
+}
+
+.holo-card:active {
+  transform: scale(0.98);
+}
+
+@keyframes pulseGlow {
+  0%, 100% { box-shadow: 0 0 18px rgba(255, 190, 11, 0.55), inset 0 0 12px rgba(255, 190, 11, 0.25); }
+  50% { box-shadow: 0 0 34px rgba(255, 190, 11, 0.9), inset 0 0 20px rgba(255, 190, 11, 0.45); }
+}
+
+.overdrive-ready {
+  animation: pulseGlow 1.15s ease-in-out infinite;
+}
+
+/* Custom slim scrollbar for Armory modal on short mobile screens */
+.armory-scroll::-webkit-scrollbar {
+  width: 5px;
+}
+.armory-scroll::-webkit-scrollbar-track {
+  background: rgba(15, 23, 42, 0.35);
+}
+.armory-scroll::-webkit-scrollbar-thumb {
+  background: rgba(0, 245, 212, 0.32);
+  border-radius: 999px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .holo-card:hover::after,
+  .overdrive-ready {
+    animation: none;
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Vector Pulse",
+  "description": "High-polish 60 FPS 2D top-down neon cyberpunk arena shooter with escalating waves, boss battles, power-ups, and synthesized Web Audio.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
